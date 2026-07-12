@@ -20,6 +20,15 @@ uv run hf download nvidia/Gemma-4-26B-A4B-NVFP4 --local-dir ~/models/Gemma-4-26B
 
 ## Serve
 
+Run vLLM and the frontend together:
+
+```bash
+./start.sh
+```
+
+Ctrl+C stops both. Or run them separately (useful when iterating on one
+without restarting the other):
+
 ```bash
 ./serve.sh
 ```
@@ -68,3 +77,23 @@ http://mj26:3000
 
 The page calls the API at `http://<same-hostname>:8000`, so it works the
 same over Tailscale or on localhost.
+
+### Reasoning mode
+
+vLLM is started with `--reasoning-parser gemma4`, which parses the model's
+thinking into a separate `reasoning` field (not mixed into `content`). The
+frontend has a 🧠 Reasoning toggle that sends `reasoning_effort: "high"`;
+the streamed thinking text shows in a collapsible "Thinking…" block above
+the answer.
+
+Via the API directly:
+
+```bash
+curl http://localhost:8000/v1/chat/completions \
+    -H "Content-Type: application/json" \
+    -d '{
+      "model": "gemma-4-26b-a4b-nvfp4",
+      "messages": [{"role": "user", "content": "What is 17*24?"}],
+      "reasoning_effort": "high"
+    }'
+```
