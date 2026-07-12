@@ -1,0 +1,10 @@
+[project]
+name = "vllm-server"
+version = "0.1.0"
+description = "vLLM serving setup for nvidia/Gemma-4-26B-A4B-NVFP4"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "vllm>=0.10",
+    "huggingface_hub>=0.30",
+]
